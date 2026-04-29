@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Designer PRO+</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.phone {
+  width: 200px;
+  height: 400px;
+  margin: 20px auto;
+  transition: 0.3s;
+}
+
+.rounded { border-radius: 30px; }
+.square { border-radius: 0; }
+
+.controls button {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  background: #444;
+  color: white;
+  border-radius: 10px;
+}
+
+.controls input {
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚀 Mobile Designer PRO+</h1>
+
+<div id="phone" class="phone rounded" style="background:#4f46e5;"></div>
+
+<div class="controls">
+  <input type="color" id="colorPicker">
+
+  <br><br>
+
+  <button onclick="setShape('rounded')">โค้ง</button>
+  <button onclick="setShape('square')">เหลี่ยม</button>
+</div>
+
+<script>
+const phone = document.getElementById("phone");
+const colorPicker = document.getElementById("colorPicker");
+
+colorPicker.addEventListener("input", (e) => {
+  phone.style.background = e.target.value;
+});
+
+function setShape(shape) {
+  phone.className = "phone " + shape;
+}
+</script>
+
+</body>
+</html>
